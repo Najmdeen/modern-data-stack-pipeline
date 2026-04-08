@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: public
+    description: "Raw data ingested from Kaggle retail sales dataset"
+    tables:
+      - name: bronze_sales
+        description: "Daily sales transactions per product per store (19.4M rows)"
+        columns:
+          - name: product_id
+            description: "Product identifier"
+          - name: store_id
+            description: "Store identifier"
+          - name: date
+            description: "Transaction date (text, needs casting)"
+          - name: sales
+            description: "Units sold (text, needs casting)"
+          - name: revenue
+            description: "Revenue generated (text, needs casting)"
+          - name: stock
+            description: "Stock level (text, needs casting)"
+          - name: price
+            description: "Unit price (text, needs casting)"
+
+      - name: bronze_products
+        description: "Product catalog with dimensions and category hierarchy (699 rows)"
+
+      - name: bronze_stores
+        description: "Store locations and characteristics (144 rows)"

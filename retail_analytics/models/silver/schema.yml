@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: silver_sales
+    description: "Cleaned daily sales transactions with proper types and null handling"
+    columns:
+      - name: product_id
+        description: "Product identifier"
+        tests: [not_null]
+      - name: store_id
+        description: "Store identifier"
+        tests: [not_null]
+      - name: sale_date
+        description: "Transaction date (DATE type)"
+        tests: [not_null]
+      - name: units_sold
+        description: "Units sold (defaulted to 0 where null)"
+      - name: revenue
+        description: "Revenue generated (defaulted to 0 where null)"
+      - name: unit_price
+        description: "Unit price (rows with null price excluded)"
+        tests: [not_null]
+
+  - name: silver_products
+    description: "Cleaned product catalog with readable hierarchy names"
+    columns:
+      - name: product_id
+        description: "Product identifier"
+        tests: [unique, not_null]
+      - name: cluster_id
+        description: "Product cluster (missing filled with 'unknown')"
+        tests: [not_null]
+
+  - name: silver_stores
+    description: "Cleaned store data with size categories"
+    columns:
+      - name: store_id
+        description: "Store identifier"
+        tests: [unique, not_null]
+      - name: store_size_category
+        description: "small / medium / large / flagship"
+        tests:
+          - accepted_values:
+              values: ['small', 'medium', 'large', 'flagship']

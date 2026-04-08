@@ -1,0 +1,21 @@
+# Environment & secrets
+.env
+.env.*
+
+# Data files (too large for Git)
+data/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
