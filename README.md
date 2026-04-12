@@ -13,11 +13,11 @@ The primary deployment of this pipeline leverages AWS for scalable storage, comp
 
 ```mermaid
 flowchart LR
-    subgraph External
+    subgraph External ["External"]
         K[Kaggle Dataset]
     end
     
-    subgraph AWS Cloud Architecture
+    subgraph AWS ["AWS Cloud Architecture"]
         S3[Amazon S3<br/>Raw Data Lake]
         EC2[Amazon EC2<br/>Apache Airflow Orchestration]
         RDS[(Amazon RDS<br/>PostgreSQL Data Warehouse)]
@@ -46,11 +46,11 @@ For local testing, the pipeline can be spun up completely offline using Docker C
 
 ```mermaid
 flowchart LR
-    subgraph External
+    subgraph External ["External"]
         K[Kaggle Dataset]
     end
     
-    subgraph Local Environment (Dockerized)
+    subgraph LocalEnv ["Local Environment (Dockerized)"]
         DIR[Local Disk<br/>/data Directory]
         AIRFLOW[Docker Container<br/>Apache Airflow]
         PG[(Docker Container<br/>PostgreSQL 13)]
