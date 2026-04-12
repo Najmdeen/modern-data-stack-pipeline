@@ -75,12 +75,10 @@ flowchart LR
 
 The entire ETL process is managed by Apache Airflow. The DAG `retail_analytics_pipeline` ensures tasks run in the correct dependency order, starting only when raw data is confirmed in S3.
 
-> **[PLACEHOLDER: Insert Airflow Graph View Screenshot here]**
-> *(Image path: `![Airflow Graph](images/airflow-graph.png)`)*
+![Airflow Graph](images/airflow-graph.png)
 *Caption: Airflow DAG successfully executing the S3 Sensor, Bronze Ingestion, Silver/Gold Transforms, and dbt models.*
 
-> **[PLACEHOLDER: Insert Airflow Grid/Tree View Screenshot here]**
-> *(Image path: `![Airflow Grid](images/airflow-grid.png)`)*
+![Airflow Grid](images/airflow-grid.png)
 *Caption: Historical view of successful daily pipeline runs.*
 
 ---
@@ -89,8 +87,7 @@ The entire ETL process is managed by Apache Airflow. The DAG `retail_analytics_p
 
 Data transformations follow the **Medallion Architecture**, progressing from raw tables to business-ready marts. We use **dbt (data build tool)** to define these transformations, run data quality tests (uniqueness, not-null), and generate documentation.
 
-> **[PLACEHOLDER: Insert dbt Lineage Graph Screenshot here]**
-> *(Image path: `![dbt Lineage](images/dbt-lineage.png)`)*
+![dbt Lineage](images/dbt-lineage.png)
 *Caption: Auto-generated dbt DAG showing the flow from Bronze sources to Silver cleaned tables, ending in Gold aggregated marts.*
 
 ### The Medallion Layers:
@@ -106,14 +103,12 @@ This project is fully functional on the cloud. Below is the active AWS infrastru
 
 <p align="center">
   <b>Amazon S3 (Data Lake)</b><br>
-  <i>[PLACEHOLDER: Insert screenshot of S3 bucket showing the 1GB sales_data.csv file]</i><br>
-  <code>![S3 Bucket](images/s3-bucket.png)</code>
+  <img src="images/s3-bucket.png" alt="S3 Bucket" />
 </p>
 
 <p align="center">
   <b>Amazon RDS (Data Warehouse)</b><br>
-  <i>[PLACEHOLDER: Insert screenshot of the RDS Database dashboard showing "Available" status]</i><br>
-  <code>![RDS Dashboard](images/rds-dashboard.png)</code>
+  <img src="images/rds-dashboard.png" alt="RDS Dashboard" />
 </p>
 
 ---
@@ -122,8 +117,7 @@ This project is fully functional on the cloud. Below is the active AWS infrastru
 
 The final product of this pipeline is clean, queryable data that answers critical business questions about product volume, promotional impact, and store efficiency.
 
-> **[PLACEHOLDER: Insert screenshot of a SQL query result in DBeaver/pgAdmin showing the gold_store_performance table]**
-> *(Image path: `![Data Output](images/sql-output.png)`)*
+![Data Output](images/sql-output.png)
 
 ---
 
