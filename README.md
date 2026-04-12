@@ -41,6 +41,34 @@ flowchart LR
 2. **Orchestration (Amazon EC2):** Hosts Apache Airflow inside Docker containers to schedule and execute the pipeline.
 3. **Data Warehouse (Amazon RDS - PostgreSQL):** Serves as the central repository where data is streamed, stored, and transformed.
 
+### 💻 Local Development Architecture
+For local testing, the pipeline can be spun up completely offline using Docker Compose.
+
+```mermaid
+flowchart LR
+    subgraph External
+        K[Kaggle Dataset]
+    end
+    
+    subgraph Local Environment (Dockerized)
+        DIR[Local Disk<br/>/data Directory]
+        AIRFLOW[Docker Container<br/>Apache Airflow]
+        PG[(Docker Container<br/>PostgreSQL 13)]
+        DBT{{dbt<br/>Data Transformations}}
+    end
+
+    K -- pull_kaggle_data.py --> DIR
+    AIRFLOW -- 1. Triggers Ingest --> DIR
+    DIR -- Bulk COPY --> PG
+    AIRFLOW -- 2. Orchestrates --> DBT
+    DBT -- Executes Medallion SQL --> PG
+
+    style DIR fill:#2496ED,stroke:#fff,stroke-width:2px,color:white
+    style AIRFLOW fill:#017CEE,stroke:#fff,stroke-width:2px,color:white
+    style PG fill:#336791,stroke:#fff,stroke-width:2px,color:white
+    style DBT fill:#FF694B,stroke:#fff,stroke-width:2px,color:white
+```
+
 ---
 
 ## ⚙️ Pipeline Orchestration (Apache Airflow)
