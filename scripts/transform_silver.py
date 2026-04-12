@@ -1,10 +1,12 @@
 """
-Silver Layer Transformations — Python Script Alternative
+Silver Layer Transformations — S3 → RDS Postgres
 
-Applies the same cleaning logic as the dbt models:
+Applies the same cleaning logic as the dbt models against RDS Postgres:
   - bronze_sales    → silver_sales
   - bronze_products → silver_products
   - bronze_stores   → silver_stores
+
+Reads RDS credentials from .env file.
 
 Usage:
     python scripts/transform_silver.py
@@ -27,13 +29,30 @@ load_dotenv(BASE_DIR / ".env")
 
 
 def get_engine():
+    """Build SQLAlchemy engine from environment variables (points to RDS)."""
     user = os.getenv("POSTGRES_USER")
     password = os.getenv("POSTGRES_PASSWORD")
-    host = os.getenv("POSTGRES_HOST", "localhost")
+    host = os.getenv("POSTGRES_HOST")
     port = os.getenv("POSTGRES_PORT", "5432")
     db = os.getenv("POSTGRES_DB")
+
+    if not all([user, password, host, db]):
+        print("ERROR: Missing POSTGRES credentials in .env")
+        print("Required: POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_HOST, POSTGRES_DB")
+        sys.exit(1)
+
     url = f"postgresql://{user}:{password}@{host}:{port}/{db}"
-    return create_engine(url)
+    engine = create_engine(url)
+
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        print(f"✔ Connected to RDS Postgres ({host}:{port}/{db})")
+    except Exception as e:
+        print(f"ERROR: Could not connect to RDS Postgres: {e}")
+        sys.exit(1)
+
+    return engine
 
 
 # ---------------------------------------------------------------------------

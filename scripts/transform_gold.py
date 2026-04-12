@@ -1,10 +1,12 @@
 """
-Gold Layer Transformations — Mart Tables
+Gold Layer Transformations — Mart Tables (RDS Postgres)
 
-Creates 3 gold-layer analytics tables from the silver layer:
+Creates 3 gold-layer analytics tables from the silver layer in RDS:
   - silver_sales + silver_products + silver_stores → gold_daily_sales_summary
   - silver_sales + silver_products                → gold_product_performance
   - silver_sales + silver_stores                  → gold_store_performance
+
+Reads RDS credentials from .env file.
 
 Usage:
     python scripts/transform_gold.py
@@ -26,12 +28,30 @@ load_dotenv(BASE_DIR / ".env")
 
 
 def get_engine():
+    """Build SQLAlchemy engine from environment variables (points to RDS)."""
     user = os.getenv("POSTGRES_USER")
     password = os.getenv("POSTGRES_PASSWORD")
-    host = os.getenv("POSTGRES_HOST", "localhost")
+    host = os.getenv("POSTGRES_HOST")
     port = os.getenv("POSTGRES_PORT", "5432")
     db = os.getenv("POSTGRES_DB")
-    return create_engine(f"postgresql://{user}:{password}@{host}:{port}/{db}")
+
+    if not all([user, password, host, db]):
+        print("ERROR: Missing POSTGRES credentials in .env")
+        print("Required: POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_HOST, POSTGRES_DB")
+        sys.exit(1)
+
+    url = f"postgresql://{user}:{password}@{host}:{port}/{db}"
+    engine = create_engine(url)
+
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+        print(f"✔ Connected to RDS Postgres ({host}:{port}/{db})")
+    except Exception as e:
+        print(f"ERROR: Could not connect to RDS Postgres: {e}")
+        sys.exit(1)
+
+    return engine
 
 
 # ---------------------------------------------------------------------------
